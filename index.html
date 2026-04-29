@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>D&A Investigation - Agenzia Investigativa</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="D&A Investigation &egrave; un'agenzia investigativa professionale che opera con integrit&agrave;, riservatezza e dedizione assoluta alla verit&agrave;.">
+   
+   
+       <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#f5c542">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+   
+            <script>
+               const CACHE_NAME = "da-investigation-cache-v1";
+const ASSETS = [
+  "/",
+  "/index.html",
+  "/manifest.json",
+  "/icons/icon-192.png",
+  "/icons/icon-512.png"
+];
+
+self.addEventListener("install", event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS))
+  );
+});
+
+self.addEventListener("activate", event => {
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(keys.map(key => key !== CACHE_NAME && caches.delete(key)))
+    )
+  );
+});
+
+self.addEventListener("fetch", event => {
+  event.respondWith(
+    caches.match(event.request).then(response => response || fetch(event.request))
+  );
+});
+            </script>
+   
+   
+   
+   
+    <style>
+        :root {
+            --bg-dark: #0b0f16;
+            --bg-section: #111623;
+            --accent:  #cc0033; /* #cc0033    #c89b3c*/
+            --text-main: #f5f5f5;
+            --text-muted:  #c4c4c4;     /* #b0b4c0*/
+            --highlight: #1f2937;
+            --font-main: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(5, 8, 15, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid #1f2937;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.2rem;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover {
+            color: #ffffff;
+        }
+
+        .btn-nav {
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            border: 1px solid var(--accent);
+            font-size: 0.85rem;
+        }
+
+        main {
+            margin-top: 64px;
+        }
+
+        section {
+            padding: 4rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: calc(100vh - 64px);
+            display: flex;
+            align-items: center;
+            background: radial-gradient(circle at top, #1f2937 0, #050814 55%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-kicker {
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            font-size: 0.75rem;
+            color: var(--accent);
+            margin-bottom: 0.8rem;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            color: var(--text-muted);
+            max-width: 32rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-quote {
+            font-style: italic;
+            color: white;  /*var(--text-muted)*/
+            border-left: 3px solid var(--accent);
+            padding-left: 0.8rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #050814;
+            padding: 0.8rem 1.4rem;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-main);
+            padding: 0.8rem 1.4rem;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            border: 1px solid #374151;
+            cursor: pointer;
+        }
+
+        .hero-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .hero-card {
+            background: rgba(15, 23, 42, 0.9);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 1px solid #1f2937;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+        }
+
+        .hero-card-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--text-muted);
+            margin-bottom: 0.6rem;
+        }
+
+        .hero-card-main {
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero-card-main span {
+            color: var(--accent);
+        }
+
+        .hero-card-list {
+            list-style: none;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .hero-card-list li {
+            margin-bottom: 0.4rem;
+        }
+
+        .hero-card-list li::before {
+            content: "• ";
+            color: var(--accent);
+        }
+
+        /* SECTION TITLES */
+        .section-kicker {
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            font-size: 0.75rem;
+            color: var(--accent);
+            margin-bottom: 0.6rem;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            max-width: 40rem;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        /* CHI SIAMO */
+        .two-columns {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 2.5rem;
+        }
+
+        .card {
+            background: var(--bg-section);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 1px solid #1f2937;
+        }
+
+        .values-list {
+            list-style: none;
+            font-size: 0.9rem;
+        }
+
+        .values-list li {
+            margin-bottom: 0.9rem;
+        }
+
+        .values-list strong {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* SERVIZI */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: var(--bg-section);
+            border-radius: 1rem;
+            padding: 1.4rem;
+            border: 1px solid #1f2937;
+        }
+
+        .service-card h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .service-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+        }
+
+        /* PERCHE NOI / METODO / CITAZIONI */
+        .pill-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .pill {
+            background: var(--bg-section);
+            border-radius: 999px;
+            padding: 0.8rem 1rem;
+            border: 1px solid #1f2937;
+        }
+
+        .steps {
+            list-style: none;
+            font-size: 0.9rem;
+        }
+
+        .steps li {
+            margin-bottom: 0.9rem;
+        }
+
+        .steps strong {
+            color: var(--accent);
+        }
+
+        .quotes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .quote-card {
+            background: var(--bg-section);
+            border-radius: 0.9rem;
+            padding: 1rem;
+            border: 1px solid #1f2937;
+            font-size: 0.9rem;
+            font-style: italic;
+            color: var(--text-muted);
+        }
+
+        .quote-main {
+            font-size: 1rem;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        /* CONTATTI */
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            margin-bottom: 0.7rem;
+            font-size: 0.9rem;
+        }
+
+        .contact-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--text-muted);
+        }
+
+        .contact-value {
+            font-size: 1rem;
+        }
+
+        form {
+            display: grid;
+            gap: 0.8rem;
+        }
+
+        label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--text-muted);
+        }
+
+        input, textarea {
+            background: #050814;
+            border: 1px solid #1f2937;
+            border-radius: 0.5rem;
+            padding: 0.6rem 0.7rem;
+            color: var(--text-main);
+            font-family: var(--font-main);
+            font-size: 0.9rem;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .privacy {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.4rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .privacy input {
+            margin-top: 0.15rem;
+        }
+
+        footer {
+            border-top: 1px solid #1f2937;
+            padding: 1.5rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+            background: #050814;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .hero-grid,
+            .two-columns,
+            .services-grid,
+            .pill-list,
+            .quotes-grid,
+            .contacts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding-top: 3rem;
+            }
+        }
+
+        @media (max-width: 700px) {
+            nav ul {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+
+            section {
+                padding: 3rem 1.2rem;
+            }
+        }
+        
+        /* SOCIAL BAR LATERALE */
+.social-bar {
+    position: fixed;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 2000;
+}
+
+.social-icon img {
+    width: 32px;
+    height: 32px;
+    opacity: 0.8;
+    transition: 0.2s ease;
+}
+
+.social-icon img:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <div class="logo">
+           <table>
+           <tr>
+             <td><img src="logo.png" width=170px height=150px> </td>
+           <td>D&amp;A <span>Investigation</span> </td>
+           </tr>
+           </table>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#chi-siamo">Chi siamo</a></li>
+                <li><a href="#servizi">Servizi</a></li>
+                <li><a href="#perche-noi">Perch&egrave; noi</a></li>
+                <li><a href="#metodo">Metodo</a></li>
+                <li><a href="#contatti" class="btn-nav">Contatti</a></li>
+            </ul>
+        </nav>
+    </div>
+    
+    <div class="social-bar">
+    <a href="https://www.tiktok.com" target="_blank" class="social-icon">
+        <img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" alt="TikTok">
+    </a>
+    <a href="https://www.instagram.com" target="_blank" class="social-icon">
+        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
+    </a>
+    <a href="https://www.facebook.com" target="_blank" class="social-icon">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook">
+    </a>
+</div>
+</header>
+
+<main>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="hero-kicker">Agenzia investigativa professionale</div>
+                <h1>D&amp;A <span>Investigation</span><br>Verit&agrave;, riservatezza, risultati.</h1>
+                <p class="hero-subtitle">
+                    D&amp;A Investigation &egrave; un'agenzia investigativa professionale che opera con integrit&agrave;, riservatezza e dedizione assoluta alla verit&agrave;.
+                    La nostra missione &egrave; fornire servizi investigativi di alta qualit&agrave;, supportati da competenze tecniche, analisi approfondite e un forte senso etico.
+                </p>
+                <p class="hero-quote">"La verit&agrave; non teme indagini."</p>
+                <div class="hero-actions">
+                    <a href="#contatti"><button class="btn-primary">Richiedi una consulenza riservata</button></a>
+                    <a href="#servizi"><button class="btn-secondary">Scopri i servizi</button></a>
+                </div>
+                <div class="hero-meta">
+                    Operiamo con rigore, competenza e rispetto delle normative, tutelando i tuoi interessi con la massima discrezione.
+                </div>
+            </div>
+            <div>
+                <div class="hero-card">
+                    <!-- Qui puoi inserire una foto in stile noir/professionale come background del div -->
+                    <div class="hero-card-title">Ambiti di intervento</div>
+                    <div class="hero-card-main">
+                        Investigazioni <span>private</span> e <span>aziendali</span>
+                    </div>
+                    <ul class="hero-card-list">
+                        <li>Indagini su frodi, furti e comportamenti illeciti</li>
+                        <li>Sorveglianza e raccolta prove</li>
+                        <li>Analisi digitale e informatica forense</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHI SIAMO -->
+    <section id="chi-siamo">
+        <div class="container two-columns">
+            <div>
+                <div class="section-kicker">Chi siamo</div>
+                <h2 class="section-title">Un punto di riferimento per chi cerca risposte concrete</h2>
+                <p class="section-subtitle">
+                    Ogni cliente &egrave; unico. Ogni caso &egrave; una responsabilit&agrave;. D&amp;A Investigation si impegna a trattare ogni incarico con la massima seriet&agrave;,
+                    garantendo trasparenza, risultati e supporto continuo.
+                </p>
+                <p>
+                    Operiamo con integrit&agrave;, riservatezza e dedizione assoluta alla verit&agrave;. Ogni indagine &egrave; guidata dalla ricerca della verit&agrave;, senza compromessi,
+                    nel pieno rispetto delle normative vigenti e dell'etica professionale.
+                </p>
+            </div>
+            <div class="card">
+                <!-- Qui puoi inserire una foto del team o dell'ufficio -->
+                <h3 style="margin-bottom: 0.8rem;">I nostri valori</h3>
+                <ul class="values-list">
+                    <li><strong>Verit&agrave;:</strong> ogni indagine &egrave; guidata dalla ricerca della verit&agrave;, senza compromessi.</li>
+                    <li><strong>Riservatezza:</strong> proteggiamo le informazioni dei nostri clienti con la massima discrezione.</li>
+                    <li><strong>Professionalit&agrave;:</strong> operiamo con rigore, competenza e rispetto delle normative.</li>
+                    <li><strong>Innovazione:</strong> utilizziamo strumenti tecnologici avanzati per garantire risultati efficaci.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVIZI -->
+    <section id="servizi">
+        <div class="container">
+            <div class="section-kicker">Servizi</div>
+            <h2 class="section-title">Cosa facciamo</h2>
+            <p class="section-subtitle">
+                Offriamo servizi investigativi mirati per privati e aziende che hanno bisogno di chiarezza, prove solide e massima riservatezza.
+            </p>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-tag">Investigazioni</div>
+                    <h3>Investigazioni private e aziendali</h3>
+                    <p>
+                        Supportiamo persone e imprese nella raccolta di informazioni e prove utili a tutelare interessi personali, familiari e professionali.
+                        Ogni caso viene analizzato con attenzione per definire una strategia su misura.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-tag">Frodi e illeciti</div>
+                    <h3>Indagini su frodi, furti e comportamenti illeciti</h3>
+                    <p>
+                        Analizziamo situazioni sospette, anomalie e condotte potenzialmente dannose per individuare responsabilit&agrave; e dinamiche reali,
+                        fornendo elementi utili anche in sede legale.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-tag">Sorveglianza</div>
+                    <h3>Sorveglianza e raccolta prove</h3>
+                    <p>
+                        Attivit&agrave; di osservazione discreta e documentazione accurata per raccogliere prove oggettive, nel rispetto delle normative.
+                        Report dettagliati, materiale fotografico e video quando consentito dalla legge.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-tag">Digitale</div>
+                    <h3>Analisi digitale e informatica forense</h3>
+                    <p>
+                        Recupero, analisi e tutela di dati digitali per ricostruire eventi, comportamenti e tracce informatiche rilevanti per l'indagine.
+                        Uniamo competenze tecniche e strumenti avanzati per risultati affidabili.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PERCHE NOI -->
+    <section id="perche-noi">
+        <div class="container">
+            <div class="section-kicker">Perch&egrave; scegliere D&amp;A Investigation</div>
+            <h2 class="section-title">Affidabilit&agrave;, metodo, discrezione</h2>
+            <p class="section-subtitle">
+                Siamo un punto di riferimento per chi cerca risposte concrete e affidabili. Il nostro team &egrave; composto da professionisti esperti,
+                pronti ad affrontare ogni caso con determinazione e precisione.
+            </p>
+
+            <ul class="pill-list">
+                <li class="pill"><strong>Approccio su misura:</strong> ogni cliente &egrave; unico, ogni caso richiede una strategia dedicata.</li>
+                <li class="pill"><strong>Etica e legalit&agrave;:</strong> operiamo nel pieno rispetto delle normative, perch&egrave; una prova &egrave; utile solo se ottenuta correttamente.</li>
+                <li class="pill"><strong>Trasparenza:</strong> garantiamo comunicazione chiara, aggiornamenti costanti e supporto continuo.</li>
+                <li class="pill"><strong>Tecnologia e competenze:</strong> uniamo esperienza sul campo e strumenti tecnologici avanzati.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- METODO -->
+    <section id="metodo">
+        <div class="container">
+            <div class="section-kicker">Metodo di lavoro</div>
+            <h2 class="section-title">Come gestiamo un'indagine</h2>
+            <p class="section-subtitle">
+                Ogni incarico viene affrontato con un processo strutturato, per garantire efficienza, chiarezza e tutela del cliente.
+            </p>
+
+            <ul class="steps">
+                <li><strong>1. Primo contatto riservato</strong><br>
+                    Ascoltiamo la tua situazione, valutiamo la fattibilit&agrave; dell'indagine e definiamo insieme gli obiettivi.</li>
+                <li><strong>2. Analisi e pianificazione</strong><br>
+                    Studiamo il contesto, individuiamo le strategie pi&ugrave; efficaci e pianifichiamo le attivit&agrave; nel rispetto delle normative.</li>
+                <li><strong>3. Attivit&agrave; investigativa</strong><br>
+                    Svolgiamo le indagini con discrezione, utilizzando strumenti e tecniche adeguate al caso.</li>
+                <li><strong>4. Report e prove</strong><br>
+                    Forniamo un report chiaro e strutturato, con eventuali prove documentali e digitali utilizzabili in sede legale.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- CITAZIONI / VALORI -->
+    <section>
+        <div class="container">
+            <div class="section-kicker">Valori e visione</div>
+            <h2 class="section-title">Frasi che guidano il nostro lavoro</h2>
+
+            <div class="quotes-grid">
+                <div class="quote-card">
+                    <div class="quote-main">"La verit&agrave; non teme indagini."</div>
+                    <div>La nostra attivit&agrave; &egrave; orientata alla ricerca della verit&agrave;, come strumento di tutela e giustizia.</div>
+                </div>
+                <div class="quote-card">
+                    <div class="quote-main">"Ogni caso &egrave; una responsabilit&agrave;."</div>
+                    <div>Trattiamo ogni incarico con seriet&agrave;, consapevoli dell'impatto che le informazioni possono avere sulla vita dei nostri clienti.</div>
+                </div>
+                <div class="quote-card">
+                    <div class="quote-main">"Riservatezza, professionalit&agrave;, innovazione."</div>
+                    <div>Tre pilastri che guidano ogni scelta operativa, dal primo contatto alla chiusura dell'indagine.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTATTI -->
+    <section id="contatti">
+        <div class="container contacts-grid">
+            <div>
+                <div class="section-kicker">Contatti</div>
+                <h2 class="section-title">Contattaci in modo riservato</h2>
+                <p class="section-subtitle">
+                    Se hai bisogno di chiarire una situazione, raccogliere prove o semplicemente capire se un'indagine &egrave; la strada giusta,
+                    puoi contattarci in totale discrezione. Ogni richiesta viene trattata con la massima riservatezza.
+                </p>
+
+                <div class="contact-item">
+                    <div class="contact-label">Sede</div>
+                    <div class="contact-value">Via Gentileschi 12</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-label">Telefono</div>
+                    <div class="contact-value"><a href="tel:+393259967512">+39 325 996 7512</a></div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-label">Email</div>
+                    <div class="contact-value"><a href="mailto:d&a.investigation@gmail.com">d&amp;a.investigation@gmail.com</a></div>
+                </div>
+                
+            </div>
+
+            <div class="card">
+                <form>
+                    <div>
+                        <label for="nome">Nome e cognome</label>
+                        <input type="text" id="nome" name="nome" placeholder="Inserisci il tuo nome">
+                    </div>
+                    <div>
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="nome@esempio.it">
+                    </div>
+                    <div>
+                        <label for="telefono">Telefono</label>
+                        <input type="tel" id="telefono" name="telefono" placeholder="+39 ...">
+                    </div>
+                    <div>
+                        <label for="oggetto">Oggetto</label>
+                        <input type="text" id="oggetto" name="oggetto" placeholder="Motivo del contatto">
+                    </div>
+                    <div>
+                        <label for="messaggio">Messaggio</label>
+                        <textarea id="messaggio" name="messaggio" placeholder="Descrivi brevemente la tua situazione"></textarea>
+                    </div>
+                    <div class="privacy">
+                        <input type="checkbox" id="privacy" name="privacy">
+                        <label for="privacy">Ho letto e accetto l'informativa privacy.</label>
+                    </div>
+                    <button type="submit" class="btn-primary">Invia richiesta</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    D&amp;A Investigation &middot; Agenzia investigativa professionale &middot; "La verit&agrave; non teme indagini."
+</footer>
+
+
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js");
+  }
+</script>
+
+</body>
+</html>

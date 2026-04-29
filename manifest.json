@@ -1,0 +1,22 @@
+{
+  "name": "D&A Investigation",
+  "short_name": "D&A",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#f5c542",
+  "description": "Agenzia investigativa D&A Investigation - Servizi per privati e aziende.",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
+
